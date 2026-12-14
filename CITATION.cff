@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these samples, please cite the paper below."
+title: "Discrete Optimal Transport is a Strong Audio Adversarial Attack"
+authors:
+  - family-names: Selitskiy
+    given-names: Anton
+  - family-names: Shahriyar
+    given-names: Shaikh Akib
+  - family-names: Prakasan
+    given-names: Jishnuraj
+preferred-citation:
+  type: conference-paper
+  title: "Discrete Optimal Transport is a Strong Audio Adversarial Attack"
+  authors:
+    - family-names: Selitskiy
+      given-names: Anton
+    - family-names: Shahriyar
+      given-names: Shaikh Akib
+    - family-names: Prakasan
+      given-names: Jishnuraj
+  collection-title: "2026 IEEE International Joint Conference on Biometrics (IJCB)"
+  year: 2026
+  start: 1
+  end: 8
+  doi: "10.1109/IJCB69177.2026.11800406"

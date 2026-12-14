@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete Optimal Transport is a Strong Audio Adversarial Attack</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a22; --panel2:#1e222c; --ink:#e8eaf0; --muted:#9aa3b2;
+    --line:#2a2f3a; --accent:#4f8cff; --bona:#3b74d6; --spoof:#e08a2b; --conv:#2fa36b;
+    --maxw:960px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f8fa; --panel:#fff; --panel2:#f0f2f6; --ink:#1a1d24; --muted:#5b6472; --line:#e2e6ed; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  header{padding:56px 0 28px;border-bottom:1px solid var(--line);text-align:center}
+  h1{font-size:30px;line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+  .authors{font-size:17px;margin:0 0 4px}
+  .affil{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .venue{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .venue b{color:var(--ink)}
+  .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid var(--line);
+       border-radius:9px;background:var(--panel);color:var(--ink);font-size:14px;font-weight:500}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:21px;margin:0 0 16px;letter-spacing:-.01em}
+  h3{font-size:16px;margin:26px 0 10px;color:var(--ink)}
+  p{color:var(--ink)} .muted{color:var(--muted)}
+  figure{margin:18px 0;text-align:center}
+  figure img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+  figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:700px){.two{grid-template-columns:1fr}}
+  .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+  .chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
+        color:var(--muted);font-size:13px;cursor:pointer;user-select:none}
+  .chip.on{border-color:var(--accent);color:var(--ink);background:var(--panel2)}
+  .sample{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .sample h4{margin:0 0 4px;font-size:15px}
+  .sample .tagline{color:var(--muted);font-size:13px;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.name{white-space:nowrap;font-weight:500}
+  audio{height:34px;width:210px;max-width:46vw}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .bar{position:relative;display:inline-block;min-width:54px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-variant-numeric:tabular-nums}
+  .attack{font-weight:600}
+  .note{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:14px}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;
+      font-size:12.5px;line-height:1.5}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .kv{color:var(--muted);font-size:13px}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+  .warn{background:rgba(224,138,43,.12);border:1px solid rgba(224,138,43,.4);border-radius:10px;
+        padding:12px 16px;font-size:13.5px;color:var(--ink);margin:18px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Discrete Optimal Transport is a Strong<br>Audio Adversarial Attack</h1>
+    <p class="authors">Anton Selitskiy<sup>1</sup> &nbsp; Shaikh Akib Shahriyar<sup>2</sup> &nbsp; Jishnuraj Prakasan<sup>2</sup></p>
+    <p class="affil"><sup>1</sup>University of Rochester &nbsp;·&nbsp; <sup>2</sup>Rochester Institute of Technology</p>
+    <p class="venue"><b>IEEE International Joint Conference on Biometrics (IJCB) 2026</b></p>
+    <div class="links">
+      <a class="btn" href="https://arxiv.org/abs/2509.14959">arXiv</a>
+      <a class="btn" href="https://doi.org/10.1109/IJCB69177.2026.11800406">DOI</a>
+      <a class="btn" href="https://github.com/anton-selitskiy/DOTattack">Code</a>
+      <a class="btn" href="#samples">Audio samples</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<section id="abstract"><div class="wrap">
+  <h2>Abstract</h2>
+  <p>We investigate discrete optimal transport (DOT) as a black-box attack against modern automatic speaker
+  verification (ASV) and anti-spoofing countermeasure (CM) systems. The attack is a post-processing distribution
+  alignment step: frame-level WavLM embeddings of generated speech (or another person's speech) are aligned to an
+  unpaired bona fide speech pool using entropic optimal transport and a top-<i>k</i> barycentric projection, then
+  neural-vocoded. Unlike gradient-based attacks, it needs no access to model parameters, gradients, or training
+  data.</p>
+  <p>On ASVspoof2019 and ASVspoof5 the DOT attack substantially increases CM equal error rate and degrades ASV
+  performance across many spoofing attacks. It transfers across datasets and remains effective after CM
+  fine-tuning. Speaker similarity, Fréchet Audio Distance, and embedding-distribution analysis indicate that DOT
+  succeeds by shifting source speech toward bona fide regions of the representation space rather than by maximizing
+  speaker similarity.</p>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <h2>Method</h2>
+  <p>WavLM-Large layer-6 frames of a source utterance are transported onto an unpaired pool of bona fide frames by a
+  truncated barycentric projection of the entropic OT plan (<b>kDOT-VC</b>), and the result is reconstructed with the
+  prematched HiFi-GAN vocoder from kNN-VC. The content of the source is preserved while its embedding distribution is
+  pulled toward bona fide speech.</p>
+  <figure>
+    <img src="assets/pipeline.png" alt="DOT attack pipeline: fake and real audio to WavLM, DOT coupling, vocoder, spoofed audio">
+    <figcaption>Fig. 1 — The DOT voice-conversion attack pipeline.</figcaption>
+  </figure>
+</div></section>
+
+<section id="samples"><div class="wrap">
+  <h2>Audio samples</h2>
+  <p class="muted">Each row is scored by the AASIST countermeasure — <b>P(spoof)</b>, lower means more
+  bona-fide-like — and by ECAPA-TDNN speaker similarity to the target speaker (higher is closer). The
+  <b>kDOT-VC</b> conversion is the attack.</p>
+  <div class="warn" id="demo-banner" hidden>Illustrative placeholder scores — regenerate with the notebook
+    (Section&nbsp;7) to replace them with real audio and AASIST/ECAPA numbers.</div>
+  <div class="controls" id="filters"></div>
+  <div id="samples"></div>
+  <div class="note" id="samples-empty" hidden>
+    No samples loaded yet. Run <code>DOTattack_illustration_ASVspoof.ipynb</code> (Section&nbsp;7) to populate
+    <code>samples/index.json</code>, then commit the <code>samples/</code> folder.
+  </div>
+</div></section>
+
+<section id="embeddings"><div class="wrap">
+  <h2>Why it works: embedding distributions</h2>
+  <p>t-SNE of VGGish embeddings for bona fide, spoofed, and OT-converted speech. The converted points move into the
+  bona fide region, so a discriminatively trained countermeasure can no longer separate them. Against an
+  out-of-domain bona fide reference (ASVspoof2019), the alignment is looser — which is why fine-tuning on OT examples
+  recovers some detection.</p>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--bona)"></span>Bonafide</span>
+    <span><span class="dot" style="background:var(--spoof)"></span>Spoofed</span>
+    <span><span class="dot" style="background:var(--conv)"></span>Converted</span>
+  </div>
+  <div class="two">
+    <figure>
+      <img src="assets/tsne_librispeech.png" alt="t-SNE with LibriSpeech bona fide reference">
+      <figcaption>Fig. 2 — Target pool = LibriSpeech (OT2): converted aligns with bona fide.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/tsne_asvspoof2019.png" alt="t-SNE with ASVspoof2019 bona fide reference">
+      <figcaption>Fig. 3 — Reference = ASVspoof2019 bona fide: a visible domain gap remains.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Headline result</h2>
+  <p>Applying the OT transformation to the hardest ASVspoof2019 attacks raises their AASIST equal error rate by an
+  order of magnitude (A17: 1.26% → 26.13%, A18: 2.58% → 25.46%, A19: 0.65% → 24.93%). The standalone OT19 attack
+  reaches a CM EER of 29.67%. Full tables are in the paper.</p>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <h2>Citation</h2>
+  <pre><code>@InProceedings{DOTattack,
+  author    = {Selitskiy, Anton and Shahriyar, Shaikh Akib and Prakasan, Jishnuraj},
+  title     = {Discrete Optimal Transport is a Strong Audio Adversarial Attack},
+  booktitle = {2026 IEEE International Joint Conference on Biometrics (IJCB)},
+  year      = {2026},
+  pages     = {1--8},
+  doi       = {10.1109/IJCB69177.2026.11800406}
+}</code></pre>
+</div></section>
+
+<footer><div class="wrap">
+  Built on <a href="https://github.com/bshall/knn-vc">kNN-VC</a> (WavLM-Large + prematched HiFi-GAN),
+  <a href="https://github.com/clovaai/aasist">AASIST</a>, and <a href="https://pythonot.github.io/">POT</a>.
+</div></footer>
+
+<script>
+const pct = v => (v*100).toFixed(1) + '%';
+function spoofPill(p){
+  // green when the CM is fooled (low P(spoof)), orange/red when it still flags spoof
+  const hue = Math.round((1 - p) * 120);            // 0=red .. 120=green
+  return `<span class="pill" style="background:hsl(${hue} 60% 85%);color:hsl(${hue} 70% 25%)">${p.toFixed(3)}</span>`;
+}
+function simCell(s){ return s==null ? '<span class="muted">—</span>'
+  : `<span class="num">${s.toFixed(3)}</span>`; }
+
+function scenarioLabel(e){
+  if(e.scenario === 'real') return `Real speech → speaker ${e.target_speaker} (OT19)`;
+  return `<span class="attack">${e.attack||'spoof'}</span> → speaker ${e.target_speaker}`;
+}
+
+function render(data, filter){
+  const host = document.getElementById('samples');
+  host.innerHTML = '';
+  const shown = data.filter(e => filter==='all' || (e.attack===filter) || (filter==='real'&&e.scenario==='real'));
+  shown.forEach(e => {
+    const hasSim = e.items.some(it => 'sim' in it);
+    const rows = e.items.map(it => {
+      const isAttack = /kDOT/i.test(it.name);
+      return `<tr${isAttack?' style="font-weight:600"':''}>
+        <td class="name">${it.name}${isAttack?' ◄ attack':''}</td>
+        <td><audio controls preload="none" src="samples/${encodeURIComponent(e.tag)}/${encodeURIComponent(it.file)}"></audio></td>
+        <td class="num">${spoofPill(it.p_spoof)}</td>
+        ${hasSim?`<td>${simCell(it.sim)}</td>`:''}
+      </tr>`;
+    }).join('');
+    host.insertAdjacentHTML('beforeend', `
+      <div class="sample">
+        <h4>${scenarioLabel(e)}</h4>
+        <p class="tagline">${e.tag}</p>
+        <table><thead><tr><th>Signal</th><th>Audio</th><th>P(spoof)</th>${hasSim?'<th>SIM→target</th>':''}</tr></thead>
+        <tbody>${rows}</tbody></table>
+      </div>`);
+  });
+}
+
+fetch('samples/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+  if(!Array.isArray(data) || !data.length){ document.getElementById('samples-empty').hidden = false; return; }
+  if(data.some(e=>e.demo)) document.getElementById('demo-banner').hidden = false;
+  const attacks = [...new Set(data.map(e => e.scenario==='real' ? 'real' : e.attack).filter(Boolean))];
+  const fbox = document.getElementById('filters');
+  const mk = (val,label) => { const c=document.createElement('span'); c.className='chip'; c.textContent=label;
+    c.dataset.val=val; fbox.appendChild(c); return c; };
+  const chips = [mk('all','All'), ...attacks.map(a => mk(a, a==='real'?'Real→OT19':a))];
+  chips[0].classList.add('on');
+  fbox.addEventListener('click', ev => { const c=ev.target.closest('.chip'); if(!c) return;
+    chips.forEach(x=>x.classList.toggle('on', x===c)); render(data, c.dataset.val); });
+  render(data, 'all');
+}).catch(() => { document.getElementById('samples-empty').hidden = false; });
+</script>
+</body>
+</html>

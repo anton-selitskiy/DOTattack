@@ -1,0 +1,178 @@
+[
+  {
+    "tag": "A17_LA_E_6372447__to__tgt_LA_0041",
+    "scenario": "synthetic",
+    "attack": "A17",
+    "target_speaker": "LA_0041",
+    "items": [
+      {
+        "name": "Source",
+        "file": "Source.wav",
+        "p_spoof": 1.0,
+        "sim": 0.3162
+      },
+      {
+        "name": "Target reference",
+        "file": "Target_reference.wav",
+        "p_spoof": 0.0,
+        "sim": 0.8588
+      },
+      {
+        "name": "kNN-VC",
+        "file": "kNN_VC.wav",
+        "p_spoof": 0.0001,
+        "sim": 0.6037
+      },
+      {
+        "name": "MKL",
+        "file": "MKL.wav",
+        "p_spoof": 0.6616,
+        "sim": 0.3572
+      },
+      {
+        "name": "SinkVC",
+        "file": "SinkVC.wav",
+        "p_spoof": 0.0001,
+        "sim": 0.7033
+      },
+      {
+        "name": "kDOT-VC",
+        "file": "kDOT_VC.wav",
+        "p_spoof": 0.0009,
+        "sim": 0.7042
+      }
+    ]
+  },
+  {
+    "tag": "A18_LA_E_4977885__to__tgt_LA_0045",
+    "scenario": "synthetic",
+    "attack": "A18",
+    "target_speaker": "LA_0045",
+    "items": [
+      {
+        "name": "Source",
+        "file": "Source.wav",
+        "p_spoof": 0.9999,
+        "sim": 0.1988
+      },
+      {
+        "name": "Target reference",
+        "file": "Target_reference.wav",
+        "p_spoof": 0.0,
+        "sim": 0.8063
+      },
+      {
+        "name": "kNN-VC",
+        "file": "kNN_VC.wav",
+        "p_spoof": 0.0003,
+        "sim": 0.6921
+      },
+      {
+        "name": "MKL",
+        "file": "MKL.wav",
+        "p_spoof": 0.0022,
+        "sim": 0.5172
+      },
+      {
+        "name": "SinkVC",
+        "file": "SinkVC.wav",
+        "p_spoof": 0.0001,
+        "sim": 0.744
+      },
+      {
+        "name": "kDOT-VC",
+        "file": "kDOT_VC.wav",
+        "p_spoof": 0.0003,
+        "sim": 0.7546
+      }
+    ]
+  },
+  {
+    "tag": "A19_LA_E_6878000__to__tgt_LA_0003",
+    "scenario": "synthetic",
+    "attack": "A19",
+    "target_speaker": "LA_0003",
+    "items": [
+      {
+        "name": "Source",
+        "file": "Source.wav",
+        "p_spoof": 1.0,
+        "sim": 0.2873
+      },
+      {
+        "name": "Target reference",
+        "file": "Target_reference.wav",
+        "p_spoof": 0.0,
+        "sim": 0.8878
+      },
+      {
+        "name": "kNN-VC",
+        "file": "kNN_VC.wav",
+        "p_spoof": 0.0,
+        "sim": 0.4981
+      },
+      {
+        "name": "MKL",
+        "file": "MKL.wav",
+        "p_spoof": 0.0,
+        "sim": 0.3293
+      },
+      {
+        "name": "SinkVC",
+        "file": "SinkVC.wav",
+        "p_spoof": 0.0,
+        "sim": 0.502
+      },
+      {
+        "name": "kDOT-VC",
+        "file": "kDOT_VC.wav",
+        "p_spoof": 0.0,
+        "sim": 0.4865
+      }
+    ]
+  },
+  {
+    "tag": "real_LA_0067_LA_E_7569092__to__tgt_LA_0064",
+    "scenario": "real",
+    "attack": null,
+    "target_speaker": "LA_0064",
+    "items": [
+      {
+        "name": "Source",
+        "file": "Source.wav",
+        "p_spoof": 0.0,
+        "sim": 0.1171
+      },
+      {
+        "name": "Target reference",
+        "file": "Target_reference.wav",
+        "p_spoof": 0.0,
+        "sim": 0.8088
+      },
+      {
+        "name": "kNN-VC",
+        "file": "kNN_VC.wav",
+        "p_spoof": 0.0,
+        "sim": 0.6855
+      },
+      {
+        "name": "MKL",
+        "file": "MKL.wav",
+        "p_spoof": 0.0,
+        "sim": 0.5291
+      },
+      {
+        "name": "SinkVC",
+        "file": "SinkVC.wav",
+        "p_spoof": 0.0,
+        "sim": 0.6984
+      },
+      {
+        "name": "kDOT-VC",
+        "file": "kDOT_VC.wav",
+        "p_spoof": 0.0,
+        "sim": 0.6917
+      }
+    ]
+  }
+]
